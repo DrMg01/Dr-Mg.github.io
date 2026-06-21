@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة صحة المرأة | Women's Health Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- شاشة اختيار اللغة -->
+    <div id="languageScreen" class="screen active">
+        <div class="container">
+            <div class="logo-container">
+                <img src="assets/logo.png" alt="Logo" class="logo">
+            </div>
+            <h1 class="welcome-title" data-lang-ar="اختر لغتك" data-lang-en="Choose Your Language" data-lang-fr="Choisissez votre langue">اختر لغتك</h1>
+            <div class="language-buttons">
+                <button class="lang-btn" onclick="selectLanguage('ar')">
+                    <span class="flag">🇸🇦</span>
+                    <span>العربية</span>
+                </button>
+                <button class="lang-btn" onclick="selectLanguage('en')">
+                    <span class="flag">🇬🇧</span>
+                    <span>English</span>
+                </button>
+                <button class="lang-btn" onclick="selectLanguage('fr')">
+                    <span class="flag">🇫🇷</span>
+                    <span>Français</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- شاشة تسجيل الدخول -->
+    <div id="loginScreen" class="screen">
+        <div class="container">
+            <div class="logo-container">
+                <img src="assets/logo.png" alt="Logo" class="logo">
+            </div>
+            <h1 class="page-title" data-key="loginTitle">تسجيل الدخول</h1>
+            <div class="card">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label data-key="nameLabel">الاسم</label>
+                        <input type="text" id="userName" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-key="birthdateLabel">تاريخ الميلاد</label>
+                        <input type="date" id="userBirthdate" required>
+                    </div>
+                    <button type="submit" class="btn-primary" data-key="loginBtn">دخول</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- لوحة التحكم الرئيسية -->
+    <div id="dashboardScreen" class="screen">
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <img src="assets/logo.png" alt="Logo" class="logo-small">
+                    <h1 data-key="dashboardTitle">حاسبة صحة المرأة</h1>
+                    <button class="btn-logout" onclick="logout()" data-key="logoutBtn">خروج</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container dashboard-container">
+            <!-- الوقت والتاريخ -->
+            <div class="card time-card">
+                <div class="time-display">
+                    <div class="clock" id="clock">00:00:00</div>
+                    <div class="dates">
+                        <div class="date-item">
+                            <span class="date-icon">📅</span>
+                            <span id="gregorianDate"></span>
+                        </div>
+                        <div class="date-item">
+                            <span class="date-icon">🌙</span>
+                            <span id="islamicDate"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- جملة تحفيزية -->
+            <div class="card motivation-card">
+                <p id="motivationText" class="motivation-text">💕</p>
+            </div>
+
+            <!-- حساب الدورة الشهرية -->
+            <div class="card">
+                <h2 class="card-title" data-key="cycleTitle">حساب الدورة الشهرية</h2>
+                <form id="cycleForm">
+                    <div class="form-group">
+                        <label data-key="ddrLabel">تاريخ أول يوم من آخر دورة (DDR)</label>
+                        <input type="date" id="ddrDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-key="cycleLengthLabel">طول الدورة (بالأيام)</label>
+                        <input type="number" id="cycleLength" value="28" min="21" max="35" required>
+                    </div>
+                    <button type="submit" class="btn-primary" data-key="calculateBtn">احسب</button>
+                </form>
+                <div id="cycleResults" class="results"></div>
+            </div>
+
+            <!-- حساب عمر الحمل -->
+            <div class="card">
+                <h2 class="card-title" data-key="pregnancyTitle">حساب عمر الحمل (طريقة نايجل)</h2>
+                <form id="pregnancyForm">
+                    <div class="form-group">
+                        <label data-key="lmpLabel">تاريخ أول يوم من آخر دورة</label>
+                        <input type="date" id="lmpDate" required>
+                    </div>
+                    <button type="submit" class="btn-primary" data-key="calculateBtn">احسب</button>
+                </form>
+                <div id="pregnancyResults" class="results"></div>
+                <div class="warning-note" data-key="pregnancyWarning">
+                    ⚠️ تاريخ الولادة تقريبي وقد يختلف من امرأة لأخرى
+                </div>
+            </div>
+
+            <!-- الملاحظات الشخصية -->
+            <div class="card">
+                <h2 class="card-title" data-key="notesTitle">ملاحظاتك الشخصية</h2>
+                <textarea id="personalNotes" class="notes-textarea" data-key="notesPlaceholder" placeholder="أضف ملاحظاتك، أعراضك، أو مواعيدك الطبية هنا..."></textarea>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
